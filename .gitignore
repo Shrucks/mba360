@@ -1,0 +1,12 @@
+.venv/
+.env
+.pgdata/
+.pgdata.log
+__pycache__/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+exports/
+*.tmp.xlsx
+.DS_Store
+*.log
