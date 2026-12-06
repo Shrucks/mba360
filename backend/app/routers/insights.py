@@ -4,6 +4,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .. import rules
+from ..config import DEMO_LOGIN
 from ..db import get_db
 from ..models import Activity, Checkin, PlanItem, Share, User
 from ..pdf import render_pdf
@@ -18,7 +19,7 @@ router = APIRouter(tags=["Output: dashboards & reports"])
 def meta():
     return {"interests": rules.INTERESTS, "focus_areas": rules.FOCUS_AREAS, "types": rules.ACTIVITY_TYPES,
             "skills": rules.all_skill_names(), "rules": rules.RULES, "universal": rules.UNIVERSAL,
-            "weights": rules.TYPE_WEIGHT, "current_month": current_month()}
+            "weights": rules.TYPE_WEIGHT, "current_month": current_month(), "demo_login": DEMO_LOGIN}
 
 
 @router.get("/dashboard", summary="Overview: metrics, statuses, progress, next best actions")

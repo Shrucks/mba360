@@ -8,6 +8,7 @@ const DEMO = { student: ["demo@mba360.test", "demo1234"], mentor: ["mentor@mba36
 
 export default function Login() {
   const { meta, signIn, joinUrl } = useApp();
+  const showDemo = isPresenterMachine || meta.demo_login;
   const [mode, setMode] = useState("login");
   const [role, setRole] = useState("student");
   const [error, setError] = useState("");
@@ -68,10 +69,10 @@ export default function Login() {
                 autoComplete={mode === "login" ? "current-password" : "new-password"} /></div>
           <div className="err">{error}</div>
           <button className="btn" disabled={busy}>{busy ? "Please wait…" : mode === "login" ? "Sign in" : "Create account"}</button>
-          {mode === "login" && !isPresenterMachine && joinUrl && (
-            <div className="demo">New here? Click <b>Register</b> above to create your own profile — your entries appear live in the presenter's Excel sheet.</div>
+          {mode === "login" && !showDemo && (
+            <div className="demo">New here? Click <b>Register</b> above to create your own profile.</div>
           )}
-          {mode === "login" && isPresenterMachine && (
+          {mode === "login" && showDemo && (
             <div className="demo">
               <div style={{ marginBottom: 8 }}>Try the demo:</div>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>

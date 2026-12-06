@@ -1,0 +1,39 @@
+# Run MBA360 anywhere Docker runs (Windows, Mac, Linux):
+#   docker compose up -d        then open http://localhost:8000
+# Data is kept in the "pgdata" volume between restarts.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mba360
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me-please}
+      POSTGRES_DB: mba360
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mba360 -d mba360"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://mba360:${DB_PASSWORD:-change-me-please}@db:5432/mba360
+      JWT_SECRET: ${JWT_SECRET:-}           # set a long random value in .env for logins to survive restarts
+      SEED_DEMO: ${SEED_DEMO:-1}            # 1 = load the demo student/mentor on first start
+      DEMO_LOGIN: ${DEMO_LOGIN:-1}          # 1 = show one-click demo buttons on the login page
+      MBA360_PUBLIC_URL: ${PUBLIC_URL:-}    # e.g. http://192.168.1.20:8000 - shows the "Invite audience" QR code
+    volumes:
+      - exports:/app/exports                # the Excel workbook the app keeps up to date
+
+volumes:
+  pgdata:
+  exports:

@@ -3,6 +3,8 @@
 A full-stack student development platform: **Learn · Career · Well-being**.
 It is the working build of the MBA360° MIS project concept (IIM Raipur).
 
+> **Want to host it?** See **[HOSTING.md](HOSTING.md)**. It covers a one-click cloud deploy (Render), Docker on any computer, and Mac presentation mode.
+
 | Layer | Technology | Where |
 |---|---|---|
 | Front end | React 19 + React Router 7 + Chart.js, built with Vite 8 | `frontend/` → http://127.0.0.1:5173 |
