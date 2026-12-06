@@ -12,11 +12,11 @@ The app is a single service, a FastAPI back end that also serves the React websi
 
 ---
 
-## First: get access to the code
+## First: get the code
 
-The GitHub repository is **private**, so the owner must do one of these:
-- invite you: **Settings → Collaborators → Add people** (enter your GitHub username), or
-- make it public: **Settings → General → Danger Zone → Change visibility**.
+The repository is public: **https://github.com/Shrucks/mba360**
+- For **Render**, click **Fork** on GitHub to get your own copy, so you can deploy it and change it.
+- For **Docker** or the **Mac** setup, `git clone https://github.com/Shrucks/mba360.git` is enough.
 
 ---
 
@@ -26,8 +26,7 @@ The GitHub repository is **private**, so the owner must do one of these:
 
 1. Sign up at **render.com** using **Sign in with GitHub**.
 2. Click **New +** → **Blueprint**.
-3. Connect your GitHub account if asked, then choose the **mba360** repository.
-   - If you're a collaborator on someone else's private repo, it's easier to **fork** it first (the Fork button on GitHub) and pick your fork.
+3. Connect your GitHub account if asked, then choose your **mba360** fork.
 4. Render reads `render.yaml` and shows **mba360-db** (database) and **mba360** (web service). Click **Apply**.
 5. Wait about 5–10 minutes for the first build. When the service shows **Live**, open its link, e.g. `https://mba360-xxxx.onrender.com`.
 6. Click **Demo student** to try it, or **Register** to create a real account.
@@ -48,7 +47,7 @@ Works on Windows, Mac and Linux.
 1. Install **Docker Desktop** from docker.com and start it.
 2. Get the code:
    ```bash
-   git clone https://github.com/<owner>/mba360.git
+   git clone https://github.com/Shrucks/mba360.git
    cd mba360
    ```
 3. Optional but recommended: create a file called `.env` in that folder:
@@ -86,7 +85,7 @@ The Excel workbook the app keeps up to date is stored in the `exports` volume. S
 
 ## Option C — Mac presentation mode (live Excel)
 
-This needs a Mac with **Microsoft Excel**. While the workbook is open in Excel, every save on the website appears there within about a second, highlighted. See **README.md → Live presentation** for details. Briefly: set up per **README → Set up on a new computer**, then run `.venv/bin/python scripts/present.py`.
+This needs a Mac with **Microsoft Excel**. While the workbook is open in Excel, every save on the website appears there within about a second, highlighted. The setup and start commands are in **[README.md → Option C](README.md#option-c--mac-presentation-mode-live-excel)**.
 
 The live-Excel feature can't work on cloud or Docker hosting, because there is no Excel on a server. In those options the app keeps the `.xlsx` file updated instead.
 
